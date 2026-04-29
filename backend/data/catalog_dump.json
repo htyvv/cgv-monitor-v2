@@ -1,0 +1,1774 @@
+{
+  "crawled_at": "2026-04-29T09:22:32.517412",
+  "endpoints": [
+    "checkScrenUrlValid",
+    "searchAllRegionAndSite",
+    "searchAtktTopPostrAttrList",
+    "searchAtktTopPostrList",
+    "searchRegnList",
+    "searchScrDspMainLogoCpot",
+    "selectMngrNtceProcedure"
+  ],
+  "sites": [
+    {
+      "site_no": "0367",
+      "name": "Drive In 영도",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0365",
+      "name": "Drive In 용인 크랙사이드",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0056",
+      "name": "강남",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0139",
+      "name": "강릉",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0001",
+      "name": "강변",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0263",
+      "name": "거제",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0229",
+      "name": "건대입구",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0260",
+      "name": "경기광주",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0330",
+      "name": "경산",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0043",
+      "name": "계양",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0366",
+      "name": "고덕강일",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0323",
+      "name": "고성",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0270",
+      "name": "고양백석",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0374",
+      "name": "고양행신",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0257",
+      "name": "광교",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0266",
+      "name": "광교상현",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0348",
+      "name": "광명역",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0220",
+      "name": "광양",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0221",
+      "name": "광양 엘에프스퀘어",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0295",
+      "name": "광주금남로",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0193",
+      "name": "광주상무",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0210",
+      "name": "광주용봉",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0218",
+      "name": "광주첨단",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0244",
+      "name": "광주충장로",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0215",
+      "name": "광주하남",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0010",
+      "name": "구로",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0232",
+      "name": "구리",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0358",
+      "name": "구리갈매",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0053",
+      "name": "구미",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0355",
+      "name": "기린",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0344",
+      "name": "기흥",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0240",
+      "name": "김천율곡",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0278",
+      "name": "김포",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0188",
+      "name": "김포운양",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0298",
+      "name": "김포한강",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0028",
+      "name": "김해",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0311",
+      "name": "김해율하",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0239",
+      "name": "김해장유",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0237",
+      "name": "나주",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0329",
+      "name": "남양주화도",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0370",
+      "name": "논산",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0351",
+      "name": "다산",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0207",
+      "name": "당진",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0345",
+      "name": "대구",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0108",
+      "name": "대구스타디움",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0343",
+      "name": "대구연경",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0216",
+      "name": "대구월성",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0256",
+      "name": "대구죽전",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0147",
+      "name": "대구한일",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0109",
+      "name": "대구현대",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0061",
+      "name": "대연",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0007",
+      "name": "대전",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0286",
+      "name": "대전가수원",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0154",
+      "name": "대전가오",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0202",
+      "name": "대전탄방",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0127",
+      "name": "대전터미널",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0063",
+      "name": "대학로",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0252",
+      "name": "동대문",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0236",
+      "name": "동두천",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0042",
+      "name": "동래",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0124",
+      "name": "동백",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0041",
+      "name": "동수원",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0106",
+      "name": "동탄",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0359",
+      "name": "동탄그랑파사쥬",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0265",
+      "name": "동탄역",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0233",
+      "name": "동탄호수공원",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0230",
+      "name": "등촌",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0033",
+      "name": "마산",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0009",
+      "name": "명동",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0280",
+      "name": "목포평화광장",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0057",
+      "name": "미아",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0288",
+      "name": "방학",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0226",
+      "name": "배곧",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0155",
+      "name": "범계",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0337",
+      "name": "부산명지",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0015",
+      "name": "부천",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0194",
+      "name": "부천역",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0021",
+      "name": "부평",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0097",
+      "name": "북포항",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0030",
+      "name": "불광",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0242",
+      "name": "산본",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0046",
+      "name": "상봉",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0005",
+      "name": "서면",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0285",
+      "name": "서면삼정타워",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0303",
+      "name": "서면상상마당",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0091",
+      "name": "서산",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0225",
+      "name": "서전주",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0196",
+      "name": "서현",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0300",
+      "name": "성신여대입구",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0219",
+      "name": "세종",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0089",
+      "name": "센텀시티",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0143",
+      "name": "소풍",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0325",
+      "name": "송도타임스페이스",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0276",
+      "name": "수유",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0268",
+      "name": "순천신대",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0274",
+      "name": "스타필드시티위례",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0055",
+      "name": "신세계경기",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0150",
+      "name": "신촌아트레온",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "P004",
+      "name": "씨네드쉐프 센텀",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "P001",
+      "name": "씨네드쉐프 압구정",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "P013",
+      "name": "씨네드쉐프 용산",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0356",
+      "name": "아산",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0160",
+      "name": "아시아드",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0272",
+      "name": "안동",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0211",
+      "name": "안산",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0279",
+      "name": "안성",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0040",
+      "name": "압구정",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0003",
+      "name": "야탑",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0234",
+      "name": "양산삼호",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0262",
+      "name": "양주옥정",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0315",
+      "name": "여수웅천",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0338",
+      "name": "역곡",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0292",
+      "name": "연남",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0059",
+      "name": "영등포타임스퀘어",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0004",
+      "name": "오리",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0307",
+      "name": "오산중앙",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0074",
+      "name": "왕십리",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0013",
+      "name": "용산아이파크몰",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0271",
+      "name": "용인",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0335",
+      "name": "울산동구",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0128",
+      "name": "울산삼산",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0333",
+      "name": "울산성남",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0264",
+      "name": "울산신천",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0246",
+      "name": "울산진장",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0354",
+      "name": "원통",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0206",
+      "name": "유성노은",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0113",
+      "name": "의정부",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0205",
+      "name": "이천",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0020",
+      "name": "익산",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0281",
+      "name": "인제",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0002",
+      "name": "인천",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0296",
+      "name": "인천가정",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0340",
+      "name": "인천도화",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0352",
+      "name": "인천시민공원",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0258",
+      "name": "인천연수",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0269",
+      "name": "인천학익",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0054",
+      "name": "일산",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0336",
+      "name": "전주에코시티",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0179",
+      "name": "전주효자",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0306",
+      "name": "정관",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0186",
+      "name": "정읍",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0302",
+      "name": "제주",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0259",
+      "name": "제주노형",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0308",
+      "name": "주안역",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0131",
+      "name": "중계",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0324",
+      "name": "진주혁신",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0079",
+      "name": "창원더시티",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0283",
+      "name": "창원상남",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0369",
+      "name": "천안",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0293",
+      "name": "천안터미널",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0110",
+      "name": "천안펜타포트",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0199",
+      "name": "천호",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0107",
+      "name": "청담씨네시티",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0235",
+      "name": "청라",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0228",
+      "name": "청주(서문)",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0142",
+      "name": "청주지웰시티",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0319",
+      "name": "청주터미널",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0070",
+      "name": "춘천",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0284",
+      "name": "충북혁신",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0328",
+      "name": "충주교현",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0148",
+      "name": "파주문산",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0371",
+      "name": "파주운정",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0181",
+      "name": "판교",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0195",
+      "name": "평촌",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0052",
+      "name": "평택",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0334",
+      "name": "평택고덕",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0214",
+      "name": "평택소사",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0309",
+      "name": "포천",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0223",
+      "name": "피카디리1958",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0245",
+      "name": "하단아트몰링",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0318",
+      "name": "해운대",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0191",
+      "name": "홍대",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0217",
+      "name": "홍성",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0301",
+      "name": "화성봉담",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    },
+    {
+      "site_no": "0145",
+      "name": "화정",
+      "area_code": null,
+      "area_name": null,
+      "bzplc_no": null
+    }
+  ],
+  "movies": [
+    {
+      "mov_no": "30001091",
+      "name": "(라이브뷰잉) holoX Secret Society Live 2026 - First MISSION",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 150,
+      "poster_filename": "30001091_320.jpg"
+    },
+    {
+      "mov_no": "30001154",
+      "name": "2026 KBO 리그 - NC 다이노스 vs LG 트윈스",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 270,
+      "poster_filename": "30001154_320.jpg"
+    },
+    {
+      "mov_no": "30001155",
+      "name": "2026 KBO 리그 - 한화 이글스 vs 삼성 라이온즈",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 270,
+      "poster_filename": "30001155_320.jpg"
+    },
+    {
+      "mov_no": "30001116",
+      "name": "2026 우리동네 문화상영관",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 60,
+      "poster_filename": "30001116_320.jpg"
+    },
+    {
+      "mov_no": "30001175",
+      "name": "「SEVENTEEN 2026 JAPAN FANMEETING 'YAKUSOKU'」 LIVEVIEWING",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 240,
+      "poster_filename": "30001175_320.jpg"
+    },
+    {
+      "mov_no": "30001079",
+      "name": "관념의 남자 김철수",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 68,
+      "poster_filename": "30001079_320.jpg"
+    },
+    {
+      "mov_no": "30001094",
+      "name": "교생실습",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 95,
+      "poster_filename": "30001094_320.jpg"
+    },
+    {
+      "mov_no": "86149",
+      "name": "극장판 엄마 까투리-도시로 간 까투리 가족",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 76,
+      "poster_filename": "86149_320.jpg"
+    },
+    {
+      "mov_no": "30001083",
+      "name": "기동전사 건담-섬광의 하사웨이 키르케의 마녀",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 108,
+      "poster_filename": "30001083_320.jpg"
+    },
+    {
+      "mov_no": "30001024",
+      "name": "김-치",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 108,
+      "poster_filename": "30001024_320.jpg"
+    },
+    {
+      "mov_no": "30001043",
+      "name": "내 이름은",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 113,
+      "poster_filename": "30001043_320.jpg"
+    },
+    {
+      "mov_no": "30000710",
+      "name": "두 검사",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 118,
+      "poster_filename": "30000710_320.jpg"
+    },
+    {
+      "mov_no": "12413",
+      "name": "라디오 스타",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 115,
+      "poster_filename": "12413_320.jpg"
+    },
+    {
+      "mov_no": "30001080",
+      "name": "란 12.3",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 96,
+      "poster_filename": "30001080_320.jpg"
+    },
+    {
+      "mov_no": "30001055",
+      "name": "런닝맨-라이트&쉐도우",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 81,
+      "poster_filename": "30001055_320.jpg"
+    },
+    {
+      "mov_no": "80715",
+      "name": "류이치 사카모토-코다",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 101,
+      "poster_filename": "80715_320.jpg"
+    },
+    {
+      "mov_no": "30001066",
+      "name": "리 크로닌의 미이라",
+      "eng_name": null,
+      "rating_code": "01",
+      "duration_min": 134,
+      "poster_filename": "30001066_320.jpg"
+    },
+    {
+      "mov_no": "81904",
+      "name": "마녀배달부 키키",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 102,
+      "poster_filename": "81904_320.jpg"
+    },
+    {
+      "mov_no": "30001115",
+      "name": "마이클",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 127,
+      "poster_filename": "30001115_320.jpg"
+    },
+    {
+      "mov_no": "30001096",
+      "name": "마지막 야구 경기",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 99,
+      "poster_filename": "30001096_320.jpg"
+    },
+    {
+      "mov_no": "30001117",
+      "name": "모탈 컴뱃 2",
+      "eng_name": null,
+      "rating_code": "01",
+      "duration_min": 116,
+      "poster_filename": "30001117_320.jpg"
+    },
+    {
+      "mov_no": "30001031",
+      "name": "비발디와 나",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 111,
+      "poster_filename": "30001031_320.jpg"
+    },
+    {
+      "mov_no": "30001120",
+      "name": "비정성시",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 158,
+      "poster_filename": "30001120_320.jpg"
+    },
+    {
+      "mov_no": "30001064",
+      "name": "빨간 나라를 보았니",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 117,
+      "poster_filename": "30001064_320.jpg"
+    },
+    {
+      "mov_no": "30001122",
+      "name": "빵과 포도주의 마르첼리노",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 86,
+      "poster_filename": "30001122_320.jpg"
+    },
+    {
+      "mov_no": "30001157",
+      "name": "사랑의 하츄핑 특별판",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 87,
+      "poster_filename": "30001157_320.jpg"
+    },
+    {
+      "mov_no": "30001148",
+      "name": "사토상과 사토상",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 114,
+      "poster_filename": "30001148_320.jpg"
+    },
+    {
+      "mov_no": "30001042",
+      "name": "살목지",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 95,
+      "poster_filename": "30001042_320.jpg"
+    },
+    {
+      "mov_no": "30001048",
+      "name": "새벽의 Tango",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 117,
+      "poster_filename": "30001048_320.jpg"
+    },
+    {
+      "mov_no": "30001134",
+      "name": "세 가지 시대",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 64,
+      "poster_filename": "30001134_320.jpg"
+    },
+    {
+      "mov_no": "30001130",
+      "name": "셜록 주니어",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 50,
+      "poster_filename": "30001130_320.jpg"
+    },
+    {
+      "mov_no": "30001053",
+      "name": "쉘터",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 107,
+      "poster_filename": "30001053_320.jpg"
+    },
+    {
+      "mov_no": "30001067",
+      "name": "슈퍼 마리오 갤럭시",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 98,
+      "poster_filename": "30001067_320.jpg"
+    },
+    {
+      "mov_no": "30001089",
+      "name": "악마는 프라다를 입는다 2",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 119,
+      "poster_filename": "30001089_320.jpg"
+    },
+    {
+      "mov_no": "30001016",
+      "name": "올란도 ",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 94,
+      "poster_filename": "30001016_320.jpg"
+    },
+    {
+      "mov_no": "30000927",
+      "name": "왕과 사는 남자",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 117,
+      "poster_filename": "30000927_320.jpg"
+    },
+    {
+      "mov_no": "30001135",
+      "name": "우리의 환대",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 76,
+      "poster_filename": "30001135_320.jpg"
+    },
+    {
+      "mov_no": "30001032",
+      "name": "위 리브 인 타임",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 108,
+      "poster_filename": "30001032_320.jpg"
+    },
+    {
+      "mov_no": "60534",
+      "name": "인정사정 볼 것 없다",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 112,
+      "poster_filename": "60534_320.jpg"
+    },
+    {
+      "mov_no": "30001136",
+      "name": "일곱 번의 기회",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 58,
+      "poster_filename": "30001136_320.jpg"
+    },
+    {
+      "mov_no": "30001137",
+      "name": "전문학교",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 66,
+      "poster_filename": "30001137_320.jpg"
+    },
+    {
+      "mov_no": "30001131",
+      "name": "제너럴",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 79,
+      "poster_filename": "30001131_320.jpg"
+    },
+    {
+      "mov_no": "30001078",
+      "name": "줄무늬 파자마를 입은 소년",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 94,
+      "poster_filename": "30001078_320.jpg"
+    },
+    {
+      "mov_no": "30001072",
+      "name": "짱구",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 95,
+      "poster_filename": "30001072_320.jpg"
+    },
+    {
+      "mov_no": "30001028",
+      "name": "침묵의 친구",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 147,
+      "poster_filename": "30001028_320.jpg"
+    },
+    {
+      "mov_no": "30001040",
+      "name": "펫 트레인",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 87,
+      "poster_filename": "30001040_320.jpg"
+    },
+    {
+      "mov_no": "30000994",
+      "name": "프로젝트 헤일메리",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 156,
+      "poster_filename": "30000994_320.jpg"
+    },
+    {
+      "mov_no": "76503",
+      "name": "피나",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 103,
+      "poster_filename": "76503_320.jpg"
+    },
+    {
+      "mov_no": "30001123",
+      "name": "피카소. 파리에서의 반란",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 93,
+      "poster_filename": "30001123_320.jpg"
+    },
+    {
+      "mov_no": "81361",
+      "name": "하녀",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 111,
+      "poster_filename": "81361_320.jpg"
+    },
+    {
+      "mov_no": "30001132",
+      "name": "항해자",
+      "eng_name": null,
+      "rating_code": "04",
+      "duration_min": 72,
+      "poster_filename": "30001132_320.jpg"
+    },
+    {
+      "mov_no": "30001095",
+      "name": "훈련사",
+      "eng_name": null,
+      "rating_code": "03",
+      "duration_min": 108,
+      "poster_filename": "30001095_320.jpg"
+    },
+    {
+      "mov_no": "30000817",
+      "name": "힌드의 목소리",
+      "eng_name": null,
+      "rating_code": "02",
+      "duration_min": 89,
+      "poster_filename": "30000817_320.jpg"
+    }
+  ],
+  "categories": [
+    {
+      "code": "03",
+      "name": "4DX",
+      "keywords": [
+        "4DX",
+        "4DX"
+      ]
+    },
+    {
+      "code": "04",
+      "name": "IMAX",
+      "keywords": [
+        "IMAX",
+        "IMAX",
+        "아이맥스"
+      ]
+    },
+    {
+      "code": "06",
+      "name": "DOLBY ATMOS",
+      "keywords": [
+        "DOLBY ATMOS",
+        "DOLBY",
+        "ATMOS",
+        "돌비"
+      ]
+    },
+    {
+      "code": "08",
+      "name": "SCREENX",
+      "keywords": [
+        "SCREENX",
+        "SCREENX",
+        "스크린X"
+      ]
+    },
+    {
+      "code": "09",
+      "name": "ULTRA 4DX",
+      "keywords": [
+        "ULTRA 4DX",
+        "4DX"
+      ]
+    },
+    {
+      "code": "01",
+      "name": "자막",
+      "keywords": [
+        "자막"
+      ]
+    },
+    {
+      "code": "02",
+      "name": "더빙",
+      "keywords": [
+        "더빙"
+      ]
+    },
+    {
+      "code": "0019",
+      "name": "굿즈패키지",
+      "keywords": [
+        "굿즈패키지"
+      ]
+    },
+    {
+      "code": "0021",
+      "name": "시네마톡",
+      "keywords": [
+        "시네마톡"
+      ]
+    },
+    {
+      "code": "0023",
+      "name": "GV",
+      "keywords": [
+        "GV"
+      ]
+    },
+    {
+      "code": "0025",
+      "name": "무대인사",
+      "keywords": [
+        "무대인사"
+      ]
+    },
+    {
+      "code": "0028",
+      "name": "싱어롱",
+      "keywords": [
+        "싱어롱"
+      ]
+    },
+    {
+      "code": "0029",
+      "name": "씨네드쉐프행사",
+      "keywords": [
+        "씨네드쉐프행사"
+      ]
+    },
+    {
+      "code": "0038",
+      "name": "기타",
+      "keywords": [
+        "기타"
+      ]
+    }
+  ]
+}

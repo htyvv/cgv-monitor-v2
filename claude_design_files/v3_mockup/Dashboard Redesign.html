@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>CGV Monitor v2 — Redesign</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --bg: oklch(0.16 0.012 260);
+    --bg-2: oklch(0.20 0.014 260);
+    --panel: oklch(0.215 0.014 260);
+    --panel-2: oklch(0.245 0.014 260);
+    --border: oklch(1 0 0 / 0.08);
+    --border-strong: oklch(1 0 0 / 0.16);
+    --text: oklch(0.96 0.005 260);
+    --text-2: oklch(0.72 0.01 260);
+    --text-3: oklch(0.55 0.012 260);
+    --accent: oklch(0.66 0.22 25);
+    --danger: oklch(0.66 0.22 25);
+    --warn:   oklch(0.78 0.16 75);
+    --ok:     oklch(0.78 0.16 165);
+  }
+  html, body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; margin: 0; }
+  body {
+    background-image:
+      radial-gradient(1200px 600px at 90% -10%, var(--accent) 0%, transparent 60%);
+    background-blend-mode: overlay;
+    background-color: var(--bg);
+    min-height: 100vh;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events:none; z-index:-1;
+    background:
+      radial-gradient(1200px 600px at 90% -10%, oklch(0.66 0.22 25 / 0.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, oklch(0.78 0.16 165 / 0.03), transparent 60%);
+  }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-feature-settings: "tnum" 1; }
+  .serif { font-family: 'Instrument Serif', serif; font-weight: 400; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
+  .card-flat { background: transparent; border: 1px solid var(--border); border-radius: 14px; }
+  .pulse-dot {
+    width: 10px; height: 10px; border-radius: 999px; background: var(--ok);
+    box-shadow: 0 0 0 0 var(--ok);
+    animation: pulse 1.8s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 oklch(0.78 0.16 165 / 0.6); }
+    70% { box-shadow: 0 0 0 12px oklch(0.78 0.16 165 / 0); }
+    100% { box-shadow: 0 0 0 0 oklch(0.78 0.16 165 / 0); }
+  }
+  .stripe-bg {
+    background-image: repeating-linear-gradient(135deg, oklch(1 0 0 / 0.025) 0 1px, transparent 1px 8px);
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: oklch(1 0 0 / 0.08); border-radius: 99px; }
+
+  input, select, textarea {
+    background: oklch(0 0 0 / 0.25); border: 1px solid var(--border-strong);
+    color: var(--text); border-radius: 8px; padding: 9px 12px; font-size: 13px;
+    font-family: inherit; outline: none; transition: border-color 0.15s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; }
+
+  .tw-panel {
+    position: fixed; right: 16px; bottom: 16px; z-index: 50;
+    width: 280px; background: var(--panel-2); border: 1px solid var(--border-strong);
+    border-radius: 14px; padding: 14px; font-size: 12px;
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+  }
+  .tw-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding: 6px 0; }
+  .tw-label { color: var(--text-2); }
+  .tw-seg { display:flex; gap:4px; background: oklch(0 0 0 / 0.3); padding:3px; border-radius:8px; }
+  .tw-seg button { background: transparent; border:0; color: var(--text-2); font: inherit; padding: 4px 10px; border-radius: 6px; cursor:pointer; }
+  .tw-seg button.on { background: var(--panel); color: var(--text); }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+    window.TWEAKS = /*EDITMODE-BEGIN*/{
+      "page": "settings",
+      "heroSize": "xl",
+      "showHeartbeat": true,
+      "monitorState": "armed",
+      "accent": "red"
+    }/*EDITMODE-END*/;
+  </script>
+
+  <script type="text/babel" data-presets="react">
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    function useTweaks() {
+      const [t, setT] = useState(window.TWEAKS);
+      const set = (key, val) => {
+        const next = { ...t, [key]: val };
+        setT(next);
+        window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { [key]: val } }, '*');
+      };
+      const [open, setOpen] = useState(false);
+      useEffect(() => {
+        const h = (e) => {
+          if (e.data?.type === '__activate_edit_mode') setOpen(true);
+          if (e.data?.type === '__deactivate_edit_mode') setOpen(false);
+        };
+        window.addEventListener('message', h);
+        window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+        return () => window.removeEventListener('message', h);
+      }, []);
+      return { t, set, open, setOpen };
+    }
+
+    // ---------- MOCK DATA ----------
+    const MOCK = {
+      monitor: {
+        name: "헤일메리 — 용산 IMAX",
+        site_name: "용산아이파크몰",
+        movie_name: "헤일메리 프로젝트",
+        category_name: "IMAX",
+        poll_interval_sec: 60,
+        last_snapshot: { n_dates: 9, n_shows: 27, last_date: "20260512" }
+      },
+      runs: Array.from({ length: 30 }, (_, i) => {
+        const r = Math.random();
+        const status = i === 4 ? "fail" : (r > 0.92 ? "partial_skip" : "success");
+        return { status, ts: Date.now() - i * 60_000, shows: 24 + Math.floor(Math.random() * 6), dur: (12 + Math.random() * 6).toFixed(1) };
+      }).reverse(),
+      shows: [
+        { date: "20260505", time: "1820", hall: "IMAX관", free: 18, total: 412 },
+        { date: "20260505", time: "2140", hall: "IMAX관", free: 92, total: 412 },
+        { date: "20260506", time: "1500", hall: "IMAX관", free: 188, total: 412 },
+        { date: "20260506", time: "1820", hall: "IMAX관", free: 244, total: 412 },
+        { date: "20260506", time: "2140", hall: "IMAX관", free: 320, total: 412 },
+        { date: "20260507", time: "1500", hall: "IMAX관", free: 350, total: 412 },
+        { date: "20260507", time: "1820", hall: "IMAX관", free: 380, total: 412 },
+        { date: "20260508", time: "1500", hall: "IMAX관", free: 401, total: 412 },
+        { date: "20260512", time: "1820", hall: "IMAX관", free: 412, total: 412 },
+      ],
+      alerts: [
+        { ts: Date.now() - 11*60_000, kind: "date_extension", title: "예매 가능일 확장", body: "5/12 회차가 새로 열렸습니다 (+1일)", sent: true },
+        { ts: Date.now() - 6*3600_000, kind: "new_show", title: "새 회차 4건 추가", body: "5/8 15:00 외 3건이 IMAX관에 추가됨", sent: true },
+        { ts: Date.now() - 12*3600_000, kind: "warn_partial", title: "부분 캡처 경고", body: "이번 응답이 평소의 절반 미만 — 갱신 건너뜀", sent: false },
+        { ts: Date.now() - 24*3600_000, kind: "heartbeat_ok", title: "일일 정상 점검", body: "지난 24시간 정상 작동", sent: true },
+        { ts: Date.now() - 48*3600_000, kind: "startup", title: "백엔드 시작됨", body: "스케줄러 1개 작업 등록됨", sent: true },
+      ],
+      sites: [
+        { area: "서울", items: [
+          { site_no: "0013", name: "용산아이파크몰" },
+          { site_no: "0001", name: "강남" },
+          { site_no: "0014", name: "여의도" },
+          { site_no: "0064", name: "왕십리" },
+        ]},
+        { area: "경기", items: [
+          { site_no: "0114", name: "수원" },
+          { site_no: "0115", name: "동수원" },
+          { site_no: "0156", name: "판교" },
+        ]},
+        { area: "부산", items: [
+          { site_no: "0301", name: "센텀시티" },
+          { site_no: "0302", name: "서면" },
+        ]},
+      ],
+      movies: [
+        { mov_no: "89678", name: "헤일메리 프로젝트", eng_name: "Project Hail Mary", duration_min: 142 },
+        { mov_no: "89712", name: "듄: 메시아", eng_name: "Dune: Messiah", duration_min: 158 },
+        { mov_no: "89001", name: "오펜하이머", eng_name: "Oppenheimer", duration_min: 180 },
+        { mov_no: "89345", name: "인터스텔라 (재개봉)", eng_name: "Interstellar", duration_min: 169 },
+      ],
+      categories: [
+        { code: "IMAX", name: "IMAX", keywords: ["IMAX"] },
+        { code: "4DX", name: "4DX", keywords: ["4DX"] },
+        { code: "SCREENX", name: "ScreenX", keywords: ["ScreenX"] },
+        { code: "DOLBY", name: "돌비 시네마", keywords: ["Dolby", "돌비"] },
+        { code: "GOLD", name: "골드클래스", keywords: ["골드클래스"] },
+        { code: "TEMPUR", name: "템퍼시네마", keywords: ["템퍼"] },
+      ],
+      changes: [
+        { ts: Date.now() - 2*3600_000, entity_type: "movie", entity_id: "89712", change_type: "added", new_value: "듄: 메시아" },
+        { ts: Date.now() - 26*3600_000, entity_type: "site", entity_id: "0156", change_type: "renamed", old_value: "판교점", new_value: "판교" },
+        { ts: Date.now() - 72*3600_000, entity_type: "movie", entity_id: "88011", change_type: "removed", old_value: "라라랜드 (재상영)" },
+      ],
+    };
+
+    // ---------- HELPERS ----------
+    const fmtDate = s => `${s.slice(4,6)}/${s.slice(6,8)}`;
+    const fmtTime = s => `${s.slice(0,2)}:${s.slice(2)}`;
+    const ago = ts => {
+      const ms = Date.now() - ts;
+      const s = Math.floor(ms/1000);
+      if (s < 60) return `${s}초 전`;
+      const m = Math.floor(s/60);
+      if (m < 60) return `${m}분 전`;
+      const h = Math.floor(m/60);
+      if (h < 24) return `${h}시간 전`;
+      return `${Math.floor(h/24)}일 전`;
+    };
+    const fmtFullTime = ts => {
+      const d = new Date(ts);
+      return `${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    };
+
+    // ---------- SHARED UI ----------
+    const NAV = [
+      { id: 'dashboard', label: '대시보드' },
+      { id: 'create', label: '알람 만들기' },
+      { id: 'history', label: '알림 이력' },
+      { id: 'settings', label: '환경설정' },
+    ];
+
+    const Header = ({ page, setPage }) => (
+      <header style={{borderBottom:'1px solid var(--border)', position:'sticky', top:0, zIndex:10, background:'oklch(0.16 0.012 260 / 0.85)', backdropFilter:'blur(12px)'}}>
+        <div style={{maxWidth:1240, margin:'0 auto', padding:'14px 28px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:24}}>
+          <div style={{display:'flex', alignItems:'center', gap:14, flexShrink:0}}>
+            <div style={{width:28, height:28, borderRadius:8, border:'1px solid var(--border-strong)', display:'grid', placeItems:'center', background:'var(--panel)'}}>
+              <div style={{width:6, height:6, borderRadius:99, background:'var(--accent)'}} />
+            </div>
+            <div className="serif" style={{fontSize:22, letterSpacing:'-0.01em', whiteSpace:'nowrap'}}>cgv monitor</div>
+            <div className="mono" style={{fontSize:10, color:'var(--text-3)', textTransform:'uppercase', letterSpacing:'0.1em', border:'1px solid var(--border)', padding:'2px 6px', borderRadius:4}}>v2</div>
+          </div>
+          <nav style={{display:'flex', gap:4, flexShrink:0}}>
+            {NAV.map(n => (
+              <div key={n.id} onClick={()=>setPage(n.id)} style={{
+                padding:'6px 12px', fontSize:13, borderRadius:8, cursor:'pointer', whiteSpace:'nowrap',
+                background: page===n.id ? 'var(--panel)' : 'transparent',
+                color: page===n.id ? 'var(--text)' : 'var(--text-2)',
+                border: page===n.id ? '1px solid var(--border)' : '1px solid transparent',
+              }}>{n.label}</div>
+            ))}
+          </nav>
+          <div className="mono" style={{fontSize:11, color:'var(--text-3)', display:'flex', alignItems:'center', gap:8, whiteSpace:'nowrap'}}>
+            <span style={{width:6,height:6,borderRadius:99, background:'var(--ok)'}}/>
+            backend · 9876
+          </div>
+        </div>
+      </header>
+    );
+
+    const SectionTitle = ({ kicker, title, sub, right }) => (
+      <div style={{display:'flex', justifyContent:'space-between', alignItems:'flex-end', marginBottom: 18}}>
+        <div>
+          {kicker && <div className="mono" style={{fontSize:10, color:'var(--text-3)', textTransform:'uppercase', letterSpacing:'0.16em', marginBottom:8}}>{kicker}</div>}
+          <div className="serif" style={{fontSize:32, letterSpacing:'-0.02em', lineHeight:1.1}}>{title}</div>
+          {sub && <div style={{fontSize:13, color:'var(--text-2)', marginTop:6}}>{sub}</div>}
+        </div>
+        {right}
+      </div>
+    );
+
+    const Btn = ({ children, variant='ghost', onClick, disabled }) => {
+      const base = {
+        padding:'8px 16px', borderRadius:8, fontSize:13, fontWeight:500, cursor:disabled?'not-allowed':'pointer',
+        fontFamily:'inherit', transition:'all 0.15s', opacity: disabled?0.5:1, whiteSpace:'nowrap',
+      };
+      const styles = {
+        ghost: { ...base, background:'transparent', color:'var(--text)', border:'1px solid var(--border-strong)' },
+        primary: { ...base, background:'var(--accent)', color:'oklch(0.99 0 0)', border:'1px solid var(--accent)' },
+        ok: { ...base, background:'oklch(0.78 0.16 165 / 0.15)', color:'var(--ok)', border:'1px solid oklch(0.78 0.16 165 / 0.3)' },
+        subtle: { ...base, background:'var(--panel-2)', color:'var(--text)', border:'1px solid var(--border)' },
+      };
+      return <button onClick={onClick} disabled={disabled} style={styles[variant]}>{children}</button>;
+    };
+
+    // =====================================================
+    // PAGE: DASHBOARD
+    // =====================================================
+    const DashboardPage = ({ tweaks }) => {
+      const [countdown, setCountdown] = useState(42);
+      useEffect(() => {
+        const id = setInterval(() => setCountdown(c => c <= 1 ? 60 : c - 1), 1000);
+        return () => clearInterval(id);
+      }, []);
+      return (
+        <div style={{display:'flex', flexDirection:'column', gap:20}}>
+          <StatusHero tweaks={tweaks} countdown={countdown} />
+          {tweaks.showHeartbeat && <ActivityStrip runs={MOCK.runs} />}
+          <div style={{display:'grid', gridTemplateColumns:'1.4fr 1fr', gap:20}}>
+            <ShowsTimeline shows={MOCK.shows} />
+            <div style={{display:'flex', flexDirection:'column', gap:20}}>
+              <RecentAlerts alerts={MOCK.alerts.slice(0,3)} />
+              <SystemPanel />
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const StatusHero = ({ tweaks, countdown }) => {
+      const armed = tweaks.monitorState === 'armed';
+      const cardH = tweaks.heroSize === 'xl' ? 220 : tweaks.heroSize === 'lg' ? 180 : 140;
+      return (
+        <div className="card stripe-bg" style={{padding:'28px 32px', position:'relative', overflow:'hidden', minHeight: cardH}}>
+          <div style={{display:'grid', gridTemplateColumns:'1fr auto', gap:32, alignItems:'start'}}>
+            <div>
+              <div className="mono" style={{fontSize:11, color:'var(--text-3)', textTransform:'uppercase', letterSpacing:'0.16em'}}>현재 알람</div>
+              <div style={{fontSize: tweaks.heroSize === 'xl' ? 38 : 30, fontWeight:600, letterSpacing:'-0.02em', marginTop:6}}>
+                {MOCK.monitor.movie_name}
+              </div>
+              <div style={{display:'flex', gap:18, marginTop:10, color:'var(--text-2)', fontSize:14, alignItems:'center', flexWrap:'wrap'}}>
+                <span>{MOCK.monitor.site_name}</span>
+                <span style={{opacity:0.4}}>·</span>
+                <span style={{display:'inline-flex', alignItems:'center', gap:6, padding:'2px 8px', border:'1px solid var(--border-strong)', borderRadius:99, fontSize:11, color:'var(--text)'}}>
+                  <span style={{width:4,height:4,borderRadius:99,background:'var(--accent)'}}/>
+                  {MOCK.monitor.category_name}
+                </span>
+                <span style={{opacity:0.4}}>·</span>
+                <span className="mono" style={{fontSize:12}}>9일치 / 27회차 추적 중</span>
+              </div>
+            </div>
+            <div style={{textAlign:'right', display:'flex', flexDirection:'column', alignItems:'flex-end', gap:14}}>
+              <div style={{display:'flex', alignItems:'center', gap:10}}>
+                {armed
+                  ? <><div className="pulse-dot"/><span style={{fontSize:14, fontWeight:600, letterSpacing:'0.04em', whiteSpace:'nowrap'}}>감시 중</span></>
+                  : <><div style={{width:10,height:10,borderRadius:2,background:'var(--text-3)'}}/><span style={{fontSize:14, fontWeight:600, letterSpacing:'0.04em', color:'var(--text-3)', whiteSpace:'nowrap'}}>일시정지</span></>}
+              </div>
+              <div style={{display:'flex', gap:8, whiteSpace:'nowrap'}}>
+                <Btn variant="ghost">지금 확인</Btn>
+                <Btn variant={armed?'subtle':'ok'}>{armed ? '일시정지' : '감시 시작'}</Btn>
+              </div>
+            </div>
+          </div>
+          <div style={{display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:24, marginTop:28, paddingTop:20, borderTop:'1px solid var(--border)'}}>
+            <Stat label="다음 확인까지" value={armed ? `${countdown}초` : '—'} mono accent={armed} />
+            <Stat label="마지막 가능일" value="05/12" sub="+1일 확장됨" mono />
+            <Stat label="최근 30회 성공률" value="93%" sub="28건 성공 / 30건" mono />
+            <Stat label="마지막 알림" value={ago(MOCK.alerts[0].ts)} sub={MOCK.alerts[0].title} />
+          </div>
+        </div>
+      );
+    };
+
+    const Stat = ({ label, value, sub, mono, accent }) => (
+      <div>
+        <div className="mono" style={{fontSize:10, color:'var(--text-3)', textTransform:'uppercase', letterSpacing:'0.14em', marginBottom:8}}>{label}</div>
+        <div className={mono?'mono':''} style={{fontSize:24, fontWeight:600, letterSpacing:'-0.01em', color: accent ? 'var(--accent)' : 'var(--text)'}}>{value}</div>
+        {sub && <div style={{fontSize:12, color:'var(--text-2)', marginTop:4}}>{sub}</div>}
+      </div>
+    );
+
+    const ActivityStrip = ({ runs }) => {
+      const colorFor = s => s==='success' ? 'var(--ok)' : s==='partial_skip' ? 'var(--warn)' : 'var(--danger)';
+      return (
+        <div className="card" style={{padding:24}}>
+          <div style={{display:'flex', justifyContent:'space-between', alignItems:'baseline', marginBottom:16}}>
+            <div>
+              <div style={{fontSize:14, fontWeight:600}}>최근 작동 기록</div>
+              <div style={{fontSize:12, color:'var(--text-2)', marginTop:2}}>최근 30회 확인 결과 · 좌→우 시간순</div>
+            </div>
+            <div className="mono" style={{fontSize:11, color:'var(--text-3)', display:'flex', gap:14}}>
+              <span><span style={{display:'inline-block',width:8,height:8,borderRadius:2,background:'var(--ok)',marginRight:6,verticalAlign:'middle'}}/>성공 28</span>
+              <span><span style={{display:'inline-block',width:8,height:8,borderRadius:2,background:'var(--warn)',marginRight:6,verticalAlign:'middle'}}/>건너뜀 1</span>
+              <span><span style={{display:'inline-block',width:8,height:8,borderRadius:2,background:'var(--danger)',marginRight:6,verticalAlign:'middle'}}/>실패 1</span>
+            </div>
+          </div>
+          <div style={{display:'grid', gridTemplateColumns:'repeat(30, 1fr)', gap:6}}>
+            {runs.map((r,i)=>(
+              <div key={i} title={`#${i+1} ${r.status} · ${r.shows}회차 · ${r.dur}s`}
+                style={{height:34, borderRadius:4, background: colorFor(r.status), opacity: 0.35 + (i/runs.length)*0.65}}/>
+            ))}
+          </div>
+          <div style={{display:'flex', justifyContent:'space-between', marginTop:8, fontSize:10, color:'var(--text-3)'}} className="mono">
+            <span>30분 전</span>
+            <span>지금</span>
+          </div>
+        </div>
+      );
+    };
+
+    const ShowsTimeline = ({ shows }) => {
+      const byDate = {};
+      shows.forEach(s => { (byDate[s.date] ??= []).push(s); });
+      const dates = Object.keys(byDate).sort();
+      return (
+        <div className="card" style={{padding:24}}>
+          <div style={{display:'flex', justifyContent:'space-between', alignItems:'baseline', marginBottom:20}}>
+            <div>
+              <div style={{fontSize:14, fontWeight:600}}>회차별 잔여석</div>
+              <div style={{fontSize:12, color:'var(--text-2)', marginTop:2}}>{shows.length}회차 · {dates.length}일치</div>
+            </div>
+            <div className="mono" style={{fontSize:11, color:'var(--text-3)'}}>매진 임박 ← → 여유</div>
+          </div>
+          <div style={{display:'flex', flexDirection:'column', gap:14}}>
+            {dates.map(d => {
+              const items = byDate[d];
+              return (
+                <div key={d} style={{display:'grid', gridTemplateColumns:'80px 1fr', gap:20, alignItems:'center'}}>
+                  <div className="mono" style={{fontSize:13, color:'var(--text-2)'}}>{fmtDate(d)}</div>
+                  <div style={{display:'flex', gap:8, flexWrap:'wrap'}}>
+                    {items.map((s,i)=>{
+                      const pct = (s.free/s.total)*100;
+                      const tone = pct < 20 ? 'var(--danger)' : pct < 50 ? 'var(--warn)' : 'var(--ok)';
+                      return (
+                        <div key={i} style={{display:'flex', flexDirection:'column', alignItems:'flex-start', padding:'8px 12px', borderRadius:8, border:'1px solid var(--border)', background:'var(--panel-2)', minWidth: 92}}>
+                          <div className="mono" style={{fontSize:12, color:'var(--text-2)'}}>{fmtTime(s.time)}</div>
+                          <div style={{display:'flex', alignItems:'baseline', gap:4, marginTop:2}}>
+                            <span className="mono" style={{fontSize:14, fontWeight:600, color: tone}}>{s.free}</span>
+                            <span className="mono" style={{fontSize:10, color:'var(--text-3)'}}>/{s.total}</span>
+                          </div>
+                          <div style={{height:3, width:'100%', background:'oklch(0 0 0 / 0.3)', borderRadius:99, marginTop:6, overflow:'hidden'}}>
+                            <div style={{height:'100%', width:`${100-pct}%`, background:tone, opacity:0.8}}/>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    };
+
+    const RecentAlerts = ({ alerts }) => {
+      const colorFor = k => k==='date_extension'||k==='new_show' ? 'var(--ok)' : k.includes('warn') ? 'var(--warn)' : k==='heartbeat_ok' ? 'var(--text-3)' : 'var(--text-2)';
+      return (
+        <div className="card" style={{padding:24}}>
+          <div style={{display:'flex', justifyContent:'space-between', alignItems:'baseline', marginBottom:18}}>
+            <div style={{fontSize:14, fontWeight:600}}>최근 알림</div>
+            <div className="mono" style={{fontSize:11, color:'var(--text-3)'}}>ntfy → cgv-mon-7k3p2x</div>
+          </div>
+          <div style={{display:'flex', flexDirection:'column', gap:14}}>
+            {alerts.map((a,i)=>(
+              <div key={i} style={{display:'grid', gridTemplateColumns:'auto 1fr auto', gap:14, alignItems:'flex-start'}}>
+                <div style={{width:8,height:8,borderRadius:99, background:colorFor(a.kind), marginTop:7}}/>
+                <div>
+                  <div style={{fontSize:13, fontWeight:500}}>{a.title}</div>
+                  <div style={{fontSize:12, color:'var(--text-2)', marginTop:2}}>{a.body}</div>
+                </div>
+                <div className="mono" style={{fontSize:11, color:'var(--text-3)', whiteSpace:'nowrap'}}>{ago(a.ts)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    };
+
+    const SystemPanel = () => (
+      <div className="card-flat" style={{padding:24}}>
+        <div style={{fontSize:14, fontWeight:600, marginBottom:18}}>시스템</div>
+        <div style={{display:'flex', flexDirection:'column', gap:12}}>
+          <Kv k="스케줄러" v={<span style={{color:'var(--ok)'}}>● 작동 중</span>} />
+          <Kv k="활성 알람" v="1개" />
+          <Kv k="알림 채널 (ntfy)" v={<span style={{color:'var(--ok)'}}>● 연결됨</span>} />
+          <Kv k="카탈로그 갱신" v="매일 04:00 KST" mono />
+          <Kv k="DB 크기" v="2.4 MB" mono />
+        </div>
+      </div>
+    );
+
+    const Kv = ({k,v,mono}) => (
+      <div style={{display:'flex', justifyContent:'space-between', fontSize:12}}>
+        <span style={{color:'var(--text-3)'}}>{k}</span>
+        <span className={mono?'mono':''} style={{color:'var(--text)'}}>{v}</span>
+      </div>
+    );
+
+    // =====================================================
+    // PAGE: CREATE ALARM (formerly MonitorWizard)
+    // =====================================================
+    const CreatePage = () => {
+      const [step, setStep] = useState(1);
+      const [siteNo, setSiteNo] = useState("0013");
+      const [movNo, setMovNo] = useState("89678");
+      const [catCode, setCatCode] = useState("IMAX");
+      const [name, setName] = useState("헤일메리 — 용산 IMAX");
+      const [siteFilter, setSiteFilter] = useState("");
+      const [movFilter, setMovFilter] = useState("");
+
+      const STEPS = [
+        { n: 1, label: "극장 선택", desc: "어느 영화관?" },
+        { n: 2, label: "영화 선택", desc: "어떤 영화?" },
+        { n: 3, label: "관 종류", desc: "특별관 필터" },
+        { n: 4, label: "확인 및 저장", desc: "마지막 확인" },
+      ];
+
+      const selectedSite = MOCK.sites.flatMap(a=>a.items).find(s=>s.site_no===siteNo);
+      const selectedMovie = MOCK.movies.find(m=>m.mov_no===movNo);
+      const selectedCat = MOCK.categories.find(c=>c.code===catCode);
+
+      return (
+        <div style={{display:'flex', flexDirection:'column', gap:24}}>
+          <SectionTitle kicker="ALARM SETUP" title="알람 만들기"
+            sub="극장 × 영화 × 관 종류 조합으로 예매 오픈을 자동 감시합니다."/>
+
+          {/* Step indicator */}
+          <div className="card" style={{padding:6}}>
+            <div style={{display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:4}}>
+              {STEPS.map(s => {
+                const isCurrent = step===s.n;
+                const isDone = step > s.n;
+                return (
+                  <button key={s.n} onClick={()=>setStep(s.n)} style={{
+                    background: isCurrent ? 'var(--panel-2)' : 'transparent',
+                    border: isCurrent ? '1px solid var(--border-strong)' : '1px solid transparent',
+                    padding: '12px 12px', borderRadius: 10, cursor:'pointer', textAlign:'left',
+                    fontFamily:'inherit', color: isCurrent ? 'var(--text)' : 'var(--text-2)',
+                    display:'flex', alignItems:'center', gap:10, minWidth:0
+                  }}>
+                    <div className="mono" style={{
+                      width:28, height:28, borderRadius:8, display:'grid', placeItems:'center', fontSize:12, fontWeight:600,
+                      background: isCurrent ? 'var(--accent)' : isDone ? 'oklch(0.78 0.16 165 / 0.2)' : 'var(--panel)',
+                      color: isCurrent ? 'oklch(0.99 0 0)' : isDone ? 'var(--ok)' : 'var(--text-3)',
+                      border: '1px solid '+ (isCurrent ? 'var(--accent)' : isDone ? 'oklch(0.78 0.16 165 / 0.4)' : 'var(--border)'),
+                    }}>{isDone ? '✓' : `0${s.n}`}</div>
+                    <div style={{minWidth:0}}>
+                      <div style={{fontSize:13, fontWeight:500, whiteSpace:'nowrap'}}>{s.label}</div>
+                      <div style={{fontSize:11, color:'var(--text-3)', marginTop:2, whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis'}}>{s.desc}</div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="card" style={{padding:28}}>
+            {step===1 && (
+              <>
+                <div style={{marginBottom:18}}>
+                  <div style={{fontSize:18, fontWeight:600}}>어느 극장을 감시하시겠어요?</div>
+                  <div style={{fontSize:13, color:'var(--text-2)', marginTop:4}}>지역 또는 극장명으로 검색할 수 있어요.</div>
+                </div>
+                <input placeholder="🔍 예: 용산, 강남, 부산..." value={siteFilter} onChange={e=>setSiteFilter(e.target.value)} style={{width:'100%', boxSizing:'border-box', marginBottom:16}}/>
+                <div style={{maxHeight:420, overflowY:'auto', display:'flex', flexDirection:'column', gap:18, paddingRight:8}}>
+                  {MOCK.sites.map(area => {
+                    const filtered = area.items.filter(s => !siteFilter || s.name.includes(siteFilter) || area.area.includes(siteFilter));
+                    if (filtered.length === 0) return null;
+                    return (
+                      <div key={area.area}>
+                        <div className="mono" style={{fontSize:10, color:'var(--text-3)', textTransform:'uppercase', letterSpacing:'0.14em', marginBottom:10}}>{area.area} · {filtered.length}개</div>
+                        <div style={{display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:8}}>
+                          {filtered.map(s => <SelectCard key={s.site_no} selected={siteNo===s.site_no} onClick={()=>setSiteNo(s.site_no)} title={s.name} subtitle={`#${s.site_no}`}/>)}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+            {step===2 && (
+              <>
+                <div style={{marginBottom:18}}>
+                  <div style={{fontSize:18, fontWeight:600}}>어떤 영화의 예매를 기다리시나요?</div>
+                  <div style={{fontSize:13, color:'var(--text-2)', marginTop:4}}>현재 CGV에 등록된 영화 목록입니다.</div>
+                </div>
+                <input placeholder="🔍 영화 이름" value={movFilter} onChange={e=>setMovFilter(e.target.value)} style={{width:'100%', boxSizing:'border-box', marginBottom:16}}/>
+                <div style={{display:'grid', gridTemplateColumns:'repeat(2,1fr)', gap:8, maxHeight:420, overflowY:'auto', paddingRight:8}}>
+                  {MOCK.movies.filter(m => !movFilter || m.name.includes(movFilter)).map(m => (
+                    <SelectCard key={m.mov_no} selected={movNo===m.mov_no} onClick={()=>setMovNo(m.mov_no)} title={m.name} subtitle={`${m.eng_name} · ${m.duration_min}분`}/>
+                  ))}
+                </div>
+              </>
+            )}
+            {step===3 && (
+              <>
+                <div style={{marginBottom:18}}>
+                  <div style={{fontSize:18, fontWeight:600}}>어떤 종류의 상영관?</div>
+                  <div style={{fontSize:13, color:'var(--text-2)', marginTop:4}}>특정 특별관(IMAX, 4DX 등)으로 좁히거나 모든 관을 추적할 수 있어요.</div>
+                </div>
+                <div style={{display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:8}}>
+                  <SelectCard selected={catCode===""} onClick={()=>setCatCode("")} title="전체 관" subtitle="구분 없이 모든 회차"/>
+                  {MOCK.categories.map(c => (
+                    <SelectCard key={c.code} selected={catCode===c.code} onClick={()=>setCatCode(c.code)} title={c.name} subtitle={`키워드: ${c.keywords.join(', ')}`}/>
+                  ))}
+                </div>
+              </>
+            )}
+            {step===4 && (
+              <ConfirmStep name={name} setName={setName} site={selectedSite} movie={selectedMovie} cat={selectedCat}/>
+            )}
+
+            <div style={{display:'flex', justifyContent:'space-between', marginTop:28, paddingTop:20, borderTop:'1px solid var(--border)'}}>
+              {step>1 ? <Btn variant="ghost" onClick={()=>setStep(step-1)}>← 이전</Btn> : <span/>}
+              {step<4
+                ? <Btn variant="primary" onClick={()=>setStep(step+1)}>다음 →</Btn>
+                : <Btn variant="primary">알람 저장하기</Btn>}
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const SelectCard = ({selected, onClick, title, subtitle}) => (
+      <button onClick={onClick} style={{
+        padding:'14px 16px', borderRadius:10, textAlign:'left', cursor:'pointer', fontFamily:'inherit',
+        background: selected ? 'oklch(0.66 0.22 25 / 0.12)' : 'var(--panel-2)',
+        border: `1px solid ${selected ? 'var(--accent)' : 'var(--border)'}`,
+        color:'var(--text)', transition:'all 0.15s'
+      }}>
+        <div style={{fontSize:13, fontWeight:500}}>{title}</div>
+        {subtitle && <div className="mono" style={{fontSize:11, color:'var(--text-3)', marginTop:4}}>{subtitle}</div>}
+      </button>
+    );
+
+    const ConfirmStep = ({name, setName, site, movie, cat}) => {
+      const [validating, setValidating] = useState(false);
+      const [validated, setValidated] = useState(false);
+      const validate = () => {
+        setValidating(true);
+        setTimeout(() => { setValidating(false); setValidated(true); }, 1500);
+      };
+      return (
+        <>
+          <div style={{marginBottom:18}}>
+            <div style={{fontSize:18, fontWeight:600}}>설정 확인</div>
+            <div style={{fontSize:13, color:'var(--text-2)', marginTop:4}}>아래 내용으로 알람을 만듭니다.</div>
+          </div>
+          <div className="card-flat" style={{padding:20, marginBottom:16}}>
+            <div style={{display:'grid', gridTemplateColumns:'120px 1fr', rowGap:14, fontSize:13}}>
+              <span style={{color:'var(--text-3)'}}>극장</span><span>{site?.name}</span>
+              <span style={{color:'var(--text-3)'}}>영화</span><span>{movie?.name} <span className="mono" style={{color:'var(--text-3)', fontSize:11, marginLeft:8}}>{movie?.eng_name}</span></span>
+              <span style={{color:'var(--text-3)'}}>관 종류</span>
+              <span><span style={{padding:'2px 10px', borderRadius:99, background:'oklch(0.66 0.22 25 / 0.15)', color:'var(--accent)', fontSize:12, fontWeight:500}}>{cat?.name || '전체 관'}</span></span>
+            </div>
+            <div style={{height:1, background:'var(--border)', margin:'18px 0'}}/>
+            <div>
+              <label style={{fontSize:11, color:'var(--text-3)', textTransform:'uppercase', letterSpacing:'0.12em'}} className="mono">알람 이름</label>
+              <input value={name} onChange={e=>setName(e.target.value)} style={{width:'100%', boxSizing:'border-box', marginTop:8}}/>
+            </div>
+          </div>
+          <div className="card-flat" style={{padding:20}}>
+            <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom: validated || validating ? 16 : 0}}>
+              <div>
+                <div style={{fontSize:13, fontWeight:500}}>실제 매칭 미리보기</div>
+                <div style={{fontSize:12, color:'var(--text-2)', marginTop:2}}>지금 한 번 CGV에 확인하여 회차가 잡히는지 점검합니다 (~16초)</div>
+              </div>
+              <Btn variant="ghost" onClick={validate} disabled={validating}>{validating ? '확인 중...' : '미리 확인'}</Btn>
+            </div>
+            {validated && (
+              <div style={{padding:14, borderRadius:10, background:'oklch(0.78 0.16 165 / 0.08)', border:'1px solid oklch(0.78 0.16 165 / 0.25)', display:'grid', gridTemplateColumns:'120px 1fr', rowGap:8, fontSize:13}}>
+                <span style={{color:'var(--text-3)'}}>매칭 회차</span>
+                <span><span className="mono" style={{color:'var(--ok)', fontWeight:600}}>27회차</span> · 9일치</span>
+                <span style={{color:'var(--text-3)'}}>날짜 범위</span>
+                <span className="mono" style={{fontSize:12}}>2026-05-04 ~ 2026-05-12</span>
+                <span style={{color:'var(--text-3)'}}>매칭된 관</span>
+                <span><span style={{padding:'2px 8px', borderRadius:6, background:'var(--panel-2)', fontSize:11}} className="mono">IMAX관</span></span>
+              </div>
+            )}
+          </div>
+        </>
+      );
+    };
+
+    // =====================================================
+    // PAGE: HISTORY
+    // =====================================================
+    const HistoryPage = () => {
+      const [tab, setTab] = useState('alerts');
+      const colorFor = k => k==='date_extension'||k==='new_show'||k==='heartbeat_ok' ? 'var(--ok)' : k.includes('warn') ? 'var(--warn)' : k==='startup' ? 'oklch(0.7 0.16 240)' : 'var(--text-2)';
+      const labelFor = k => ({
+        date_extension: '날짜 확장', new_show: '새 회차', warn_partial: '부분 캡처 경고', heartbeat_ok: '정상 점검', startup: '시작', alarm_fail: '알림 실패'
+      })[k] || k;
+      const changeColorFor = t => t==='added'?'var(--ok)':t==='removed'?'var(--danger)':'var(--warn)';
+      const changeLabel = t => ({added:'추가됨', removed:'제거됨', renamed:'이름변경'})[t]||t;
+      const entityLabel = e => ({site:'극장', movie:'영화', category:'카테고리'})[e]||e;
+
+      return (
+        <div style={{display:'flex', flexDirection:'column', gap:24}}>
+          <SectionTitle kicker="HISTORY" title="알림 이력"
+            sub="발사된 알림과 CGV 카탈로그 변경 기록을 확인할 수 있어요."/>
+
+          {/* Tabs */}
+          <div style={{display:'flex', gap:4, borderBottom:'1px solid var(--border)'}}>
+            {[{id:'alerts',label:'발사된 알림', count: MOCK.alerts.length}, {id:'changes',label:'카탈로그 변경', count: MOCK.changes.length}].map(t => (
+              <button key={t.id} onClick={()=>setTab(t.id)} style={{
+                background:'transparent', border:0, padding:'12px 20px', cursor:'pointer', fontFamily:'inherit',
+                fontSize:13, fontWeight:500, color: tab===t.id?'var(--text)':'var(--text-2)',
+                borderBottom: `2px solid ${tab===t.id?'var(--accent)':'transparent'}`, marginBottom:-1
+              }}>
+                {t.label} <span className="mono" style={{color:'var(--text-3)', fontSize:11, marginLeft:6}}>{t.count}</span>
+              </button>
+            ))}
+          </div>
+
+          {tab==='alerts' && (
+            <div className="card" style={{overflow:'hidden'}}>
+              <div style={{display:'flex', flexDirection:'column'}}>
+                {MOCK.alerts.map((a,i)=>(
+                  <div key={i} style={{
+                    display:'grid', gridTemplateColumns:'120px 110px 1fr auto', gap:20, alignItems:'center',
+                    padding:'18px 24px', borderBottom: i<MOCK.alerts.length-1 ? '1px solid var(--border)' : 'none'
+                  }}>
+                    <div className="mono" style={{fontSize:11, color:'var(--text-3)'}}>
+                      <div>{fmtFullTime(a.ts)}</div>
+                      <div style={{marginTop:2}}>{ago(a.ts)}</div>
+                    </div>
+                    <div style={{display:'inline-flex', alignItems:'center', gap:8, padding:'4px 10px', borderRadius:99,
+                      background: `color-mix(in oklch, ${colorFor(a.kind)} 15%, transparent)`,
+                      border: `1px solid color-mix(in oklch, ${colorFor(a.kind)} 30%, transparent)`,
+                      color: colorFor(a.kind), fontSize:11, fontWeight:500, justifyContent:'center'
+                    }}>
+                      <span style={{width:6,height:6,borderRadius:99, background:colorFor(a.kind)}}/>
+                      {labelFor(a.kind)}
+                    </div>
+                    <div>
+                      <div style={{fontSize:14, fontWeight:500}}>{a.title}</div>
+                      <div style={{fontSize:12, color:'var(--text-2)', marginTop:3}}>{a.body}</div>
+                    </div>
+                    <div style={{fontSize:11, color: a.sent ? 'var(--ok)' : 'var(--danger)', display:'flex', alignItems:'center', gap:6, whiteSpace:'nowrap'}}>
+                      <span>{a.sent ? '✓' : '✗'}</span>
+                      <span>{a.sent ? '전송됨' : '실패'}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {tab==='changes' && (
+            <div className="card" style={{overflow:'hidden'}}>
+              {MOCK.changes.map((c,i)=>(
+                <div key={i} style={{
+                  display:'grid', gridTemplateColumns:'140px 80px 100px 1fr', gap:20, alignItems:'center',
+                  padding:'16px 24px', borderBottom: i<MOCK.changes.length-1 ? '1px solid var(--border)' : 'none'
+                }}>
+                  <div className="mono" style={{fontSize:11, color:'var(--text-3)'}}>{fmtFullTime(c.ts)}</div>
+                  <div style={{fontSize:12, color:'var(--text-2)'}}>{entityLabel(c.entity_type)}</div>
+                  <div style={{display:'inline-flex', alignItems:'center', gap:6, padding:'3px 10px', borderRadius:99,
+                    background: `color-mix(in oklch, ${changeColorFor(c.change_type)} 15%, transparent)`,
+                    color: changeColorFor(c.change_type), fontSize:11, fontWeight:500, justifyContent:'center'
+                  }}>{changeLabel(c.change_type)}</div>
+                  <div style={{fontSize:13}}>
+                    {c.change_type==='renamed'
+                      ? <><span style={{color:'var(--text-3)', textDecoration:'line-through'}}>{c.old_value}</span> → <strong>{c.new_value}</strong></>
+                      : (c.new_value || c.old_value)}
+                    <span className="mono" style={{color:'var(--text-3)', fontSize:11, marginLeft:10}}>#{c.entity_id}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    // =====================================================
+    // PAGE: SETTINGS  (NEW)
+    // =====================================================
+    const SettingsPage = () => {
+      const [pollMode, setPollMode] = useState('balanced');
+      const [pollSec, setPollSec] = useState(60);
+      const [quietHours, setQuietHours] = useState(true);
+      const [quietStart, setQuietStart] = useState('00:00');
+      const [quietEnd, setQuietEnd] = useState('07:00');
+      const [channel, setChannel] = useState('ntfy');
+      const [ntfyTopic, setNtfyTopic] = useState('cgv-mon-7k3p2x');
+      const [alertKinds, setAlertKinds] = useState({
+        new_show: true, date_extension: true, sold_out: false, heartbeat_ok: true, partial_warn: true,
+      });
+      const [tone, setTone] = useState('concise');
+      const [emoji, setEmoji] = useState(true);
+      const [retention, setRetention] = useState(100);
+      const [theme, setTheme] = useState('dark');
+
+      const pollPresets = {
+        relaxed:  { sec: 300, label: '여유 모드',     desc: '5분마다 · 배터리 친화적' },
+        balanced: { sec: 60,  label: '균형 모드',     desc: '1분마다 · 일반 추천' },
+        sharp:    { sec: 30,  label: '민감 모드',     desc: '30초마다 · 오픈 임박일' },
+        custom:   { sec: pollSec, label: '직접 설정', desc: `${pollSec}초마다 · 사용자 정의` },
+      };
+
+      return (
+        <div style={{display:'flex', flexDirection:'column', gap:24}}>
+          <SectionTitle kicker="SETTINGS" title="환경설정"
+            sub="CGV 데이터 가져오는 주기, 알림 형식, 채널을 자유롭게 설정하세요."/>
+
+          <div style={{display:'grid', gridTemplateColumns:'180px 1fr', gap:28}}>
+            {/* Side rail */}
+            <nav style={{display:'flex', flexDirection:'column', gap:2, position:'sticky', top:80, alignSelf:'flex-start', whiteSpace:'nowrap'}}>
+              {[
+                {id:'#poll', label:'확인 주기', kicker:'01'},
+                {id:'#quiet', label:'방해 금지', kicker:'02'},
+                {id:'#channel', label:'알림 채널', kicker:'03'},
+                {id:'#kinds', label:'알림 종류', kicker:'04'},
+                {id:'#format', label:'메시지 형식', kicker:'05'},
+                {id:'#data', label:'데이터 보관', kicker:'06'},
+                {id:'#appearance', label:'외형', kicker:'07'},
+              ].map(s => (
+                <a key={s.id} href={s.id} style={{
+                  textDecoration:'none', color:'var(--text-2)', fontSize:13, padding:'10px 14px',
+                  borderRadius:8, display:'flex', justifyContent:'space-between', alignItems:'center'
+                }}>
+                  <span>{s.label}</span>
+                  <span className="mono" style={{fontSize:10, color:'var(--text-3)'}}>{s.kicker}</span>
+                </a>
+              ))}
+            </nav>
+
+            <div style={{display:'flex', flexDirection:'column', gap:20}}>
+
+              {/* 01 Poll */}
+              <div id="poll" className="card" style={{padding:28}}>
+                <SettingHead n="01" title="CGV 확인 주기" desc="얼마나 자주 CGV에서 새 회차 정보를 가져올지 결정합니다."/>
+                <div style={{display:'grid', gridTemplateColumns:'repeat(2, 1fr)', gap:10, marginTop:18}}>
+                  {Object.entries(pollPresets).map(([k,p])=>(
+                    <button key={k} onClick={()=>{setPollMode(k); if(k!=='custom') setPollSec(p.sec);}} style={{
+                      padding:'14px 16px', borderRadius:10, textAlign:'left', cursor:'pointer', fontFamily:'inherit',
+                      background: pollMode===k ? 'oklch(0.66 0.22 25 / 0.12)' : 'var(--panel-2)',
+                      border:`1px solid ${pollMode===k?'var(--accent)':'var(--border)'}`, color:'var(--text)'
+                    }}>
+                      <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:4, gap:8}}>
+                        <div style={{fontSize:13, fontWeight:600, whiteSpace:'nowrap'}}>{p.label}</div>
+                        <div className="mono" style={{fontSize:11, color: pollMode===k?'var(--accent)':'var(--text-3)', whiteSpace:'nowrap'}}>
+                          {k==='custom' ? `${pollSec}s` : `${p.sec}s`}
+                        </div>
+                      </div>
+                      <div style={{fontSize:11, color:'var(--text-2)'}}>{p.desc}</div>
+                    </button>
+                  ))}
+                </div>
+                {pollMode==='custom' && (
+                  <div style={{marginTop:16, padding:16, background:'var(--panel-2)', borderRadius:10, border:'1px solid var(--border)'}}>
+                    <div style={{display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:10}}>
+                      <span style={{fontSize:12, color:'var(--text-2)'}}>주기 (초)</span>
+                      <span className="mono" style={{fontSize:14, fontWeight:600}}>{pollSec}초 ({Math.round(pollSec/60*10)/10}분)</span>
+                    </div>
+                    <input type="range" min="15" max="600" step="5" value={pollSec} onChange={e=>setPollSec(+e.target.value)}
+                      style={{width:'100%', accentColor:'var(--accent)'}}/>
+                    <div className="mono" style={{display:'flex', justifyContent:'space-between', fontSize:10, color:'var(--text-3)', marginTop:4}}>
+                      <span>15s</span><span>10m</span>
+                    </div>
+                  </div>
+                )}
+                <div style={{marginTop:14, padding:'10px 14px', background:'oklch(0.78 0.16 75 / 0.08)', border:'1px solid oklch(0.78 0.16 75 / 0.2)', borderRadius:8, fontSize:11, color:'var(--warn)'}}>
+                  ⚠ 너무 짧은 주기는 CGV 측에서 차단될 수 있어요. 30초 이상 권장.
+                </div>
+              </div>
+
+              {/* 02 Quiet hours */}
+              <div id="quiet" className="card" style={{padding:28}}>
+                <SettingHead n="02" title="방해 금지 시간" desc="이 시간대에는 알림을 보류했다가 종료 후 한꺼번에 보냅니다."/>
+                <Toggle on={quietHours} onChange={setQuietHours} label="방해 금지 활성화"/>
+                {quietHours && (
+                  <div style={{marginTop:16, display:'grid', gridTemplateColumns:'1fr 40px 1fr', gap:12, alignItems:'center'}}>
+                    <div>
+                      <label style={lbl}>시작</label>
+                      <input type="time" value={quietStart} onChange={e=>setQuietStart(e.target.value)} style={{width:'100%', boxSizing:'border-box', marginTop:6}}/>
+                    </div>
+                    <div style={{textAlign:'center', color:'var(--text-3)', marginTop:18}}>→</div>
+                    <div>
+                      <label style={lbl}>종료</label>
+                      <input type="time" value={quietEnd} onChange={e=>setQuietEnd(e.target.value)} style={{width:'100%', boxSizing:'border-box', marginTop:6}}/>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 03 Channel */}
+              <div id="channel" className="card" style={{padding:28}}>
+                <SettingHead n="03" title="알림 채널" desc="알림을 어떻게 받을지 선택하세요."/>
+                <div style={{display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:10, marginTop:18}}>
+                  {[
+                    {id:'ntfy', label:'ntfy', desc:'폰 푸시 (무료)'},
+                    {id:'discord', label:'Discord', desc:'웹훅 채널'},
+                    {id:'slack', label:'Slack', desc:'웹훅 채널'},
+                  ].map(c => (
+                    <button key={c.id} onClick={()=>setChannel(c.id)} style={{
+                      padding:'14px 16px', borderRadius:10, textAlign:'left', cursor:'pointer', fontFamily:'inherit',
+                      background: channel===c.id ? 'oklch(0.66 0.22 25 / 0.12)' : 'var(--panel-2)',
+                      border:`1px solid ${channel===c.id?'var(--accent)':'var(--border)'}`, color:'var(--text)'
+                    }}>
+                      <div style={{fontSize:13, fontWeight:600}}>{c.label}</div>
+                      <div style={{fontSize:11, color:'var(--text-2)', marginTop:3}}>{c.desc}</div>
+                    </button>
+                  ))}
+                </div>
+                <div style={{marginTop:16}}>
+                  <label style={lbl}>{channel==='ntfy' ? 'ntfy 토픽' : '웹훅 URL'}</label>
+                  <div style={{display:'flex', gap:8, marginTop:6}}>
+                    <input value={ntfyTopic} onChange={e=>setNtfyTopic(e.target.value)} style={{flex:1}}/>
+                    <Btn variant="ghost">테스트 전송</Btn>
+                  </div>
+                  {channel==='ntfy' && (
+                    <div className="mono" style={{fontSize:11, color:'var(--text-3)', marginTop:8}}>
+                      ntfy.sh/{ntfyTopic} — 폰 ntfy 앱에서 같은 토픽 구독
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* 04 Alert kinds */}
+              <div id="kinds" className="card" style={{padding:28}}>
+                <SettingHead n="04" title="어떤 알림을 받으시겠어요?" desc="종류별로 켜고 끌 수 있어요."/>
+                <div style={{display:'flex', flexDirection:'column', gap:2, marginTop:14}}>
+                  {[
+                    {id:'new_show', label:'새 회차 추가', desc:'아예 없던 회차가 새로 열렸을 때', tone:'var(--ok)', important:true},
+                    {id:'date_extension', label:'예매 가능일 확장', desc:'마지막 가능일이 뒤로 밀렸을 때 (보통 +1일)', tone:'var(--ok)', important:true},
+                    {id:'sold_out', label:'매진 임박', desc:'잔여석 5% 미만이 된 순간', tone:'var(--warn)'},
+                    {id:'heartbeat_ok', label:'일일 정상 점검', desc:'매일 같은 시각, 시스템이 살아 있다는 신호', tone:'var(--text-3)'},
+                    {id:'partial_warn', label:'부분 캡처 경고', desc:'CGV 응답이 비정상적으로 작아서 갱신을 건너뛸 때', tone:'var(--warn)'},
+                  ].map(k => (
+                    <label key={k.id} style={{
+                      display:'flex', alignItems:'center', gap:14, padding:'12px 14px', borderRadius:8, cursor:'pointer',
+                      background: alertKinds[k.id] ? 'var(--panel-2)' : 'transparent',
+                    }}>
+                      <input type="checkbox" checked={alertKinds[k.id]} onChange={e=>setAlertKinds(s=>({...s, [k.id]:e.target.checked}))} style={{accentColor:'var(--accent)'}}/>
+                      <div style={{width:6, height:6, borderRadius:99, background:k.tone}}/>
+                      <div style={{flex:1}}>
+                        <div style={{fontSize:13, fontWeight:500, display:'flex', alignItems:'center', gap:8}}>
+                          {k.label}
+                          {k.important && <span style={{fontSize:10, padding:'1px 6px', borderRadius:4, background:'oklch(0.66 0.22 25 / 0.15)', color:'var(--accent)', fontWeight:600}}>핵심</span>}
+                        </div>
+                        <div style={{fontSize:11, color:'var(--text-2)', marginTop:2}}>{k.desc}</div>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              {/* 05 Format */}
+              <div id="format" className="card" style={{padding:28}}>
+                <SettingHead n="05" title="메시지 형식" desc="알림 본문의 톤과 길이를 설정합니다."/>
+                <label style={lbl}>본문 스타일</label>
+                <div style={{display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:8, marginTop:8}}>
+                  {[
+                    {id:'concise', label:'간결', sample:'5/12 IMAX 신규 +1일'},
+                    {id:'detailed', label:'상세', sample:'헤일메리 IMAX 5/12 회차 4건 추가, 잔여 412/412'},
+                    {id:'casual', label:'친근', sample:'🎬 헤일메리 IMAX 새 회차 떴어요!'},
+                  ].map(t => (
+                    <button key={t.id} onClick={()=>setTone(t.id)} style={{
+                      padding:'12px 14px', borderRadius:10, textAlign:'left', cursor:'pointer', fontFamily:'inherit',
+                      background: tone===t.id ? 'oklch(0.66 0.22 25 / 0.12)' : 'var(--panel-2)',
+                      border:`1px solid ${tone===t.id?'var(--accent)':'var(--border)'}`, color:'var(--text)'
+                    }}>
+                      <div style={{fontSize:13, fontWeight:600, marginBottom:6}}>{t.label}</div>
+                      <div style={{fontSize:11, color:'var(--text-2)', fontStyle:'italic'}}>"{t.sample}"</div>
+                    </button>
+                  ))}
+                </div>
+                <div style={{marginTop:18}}>
+                  <Toggle on={emoji} onChange={setEmoji} label="이모지 사용 (🎬 ⏰ ✨)"/>
+                </div>
+                <div style={{marginTop:18, padding:16, background:'oklch(0 0 0 / 0.25)', border:'1px solid var(--border)', borderRadius:10}}>
+                  <div className="mono" style={{fontSize:10, color:'var(--text-3)', textTransform:'uppercase', letterSpacing:'0.12em', marginBottom:10}}>미리보기</div>
+                  <div style={{display:'flex', gap:12, alignItems:'flex-start'}}>
+                    <div style={{width:36, height:36, borderRadius:8, background:'var(--accent)', display:'grid', placeItems:'center', flexShrink:0, fontSize:14}}>{emoji ? '🎬' : 'CGV'}</div>
+                    <div>
+                      <div style={{fontSize:13, fontWeight:600}}>{emoji && '✨ '}새 회차 추가됨{emoji && ' ✨'}</div>
+                      <div style={{fontSize:12, color:'var(--text-2)', marginTop:3}}>
+                        {tone==='concise' && '5/12 IMAX 신규 +1일'}
+                        {tone==='detailed' && '헤일메리 IMAX 5/12 회차 4건 추가 · 잔여 412/412 · 마지막 가능일 +1일'}
+                        {tone==='casual' && (emoji?'🎬 ':'')+'헤일메리 IMAX 새 회차 떴어요! 5/12 4건 추가됐고 아직 자리 많아요.'}
+                      </div>
+                      <div className="mono" style={{fontSize:10, color:'var(--text-3)', marginTop:6}}>방금 · ntfy.sh/{ntfyTopic}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 06 Data retention */}
+              <div id="data" className="card" style={{padding:28}}>
+                <SettingHead n="06" title="데이터 보관" desc="확인 결과 이력을 얼마나 보관할지 설정합니다."/>
+                <div style={{marginTop:14}}>
+                  <div style={{display:'flex', justifyContent:'space-between', marginBottom:10}}>
+                    <span style={{fontSize:13, color:'var(--text-2)'}}>모니터당 최근 확인 기록</span>
+                    <span className="mono" style={{fontSize:13, fontWeight:600}}>{retention}건</span>
+                  </div>
+                  <input type="range" min="20" max="500" step="10" value={retention} onChange={e=>setRetention(+e.target.value)}
+                    style={{width:'100%', accentColor:'var(--accent)'}}/>
+                  <div className="mono" style={{display:'flex', justifyContent:'space-between', fontSize:10, color:'var(--text-3)', marginTop:4}}>
+                    <span>20</span><span>500</span>
+                  </div>
+                </div>
+                <div style={{marginTop:18, display:'grid', gridTemplateColumns:'1fr 1fr', gap:10}}>
+                  <Btn variant="ghost">이력 내보내기 (CSV)</Btn>
+                  <Btn variant="ghost">이력 모두 삭제</Btn>
+                </div>
+              </div>
+
+              {/* 07 Appearance */}
+              <div id="appearance" className="card" style={{padding:28}}>
+                <SettingHead n="07" title="외형" desc="테마와 강조색을 변경합니다."/>
+                <label style={lbl}>테마</label>
+                <div style={{display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:10, marginTop:8}}>
+                  {[{id:'dark', label:'어두움'},{id:'light', label:'밝음'},{id:'auto', label:'시스템 자동'}].map(t => (
+                    <button key={t.id} onClick={()=>setTheme(t.id)} style={{
+                      padding:'14px 16px', borderRadius:10, cursor:'pointer', fontFamily:'inherit',
+                      background: theme===t.id ? 'oklch(0.66 0.22 25 / 0.12)' : 'var(--panel-2)',
+                      border:`1px solid ${theme===t.id?'var(--accent)':'var(--border)'}`, color:'var(--text)', fontSize:13, fontWeight:500
+                    }}>{t.label}</button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Save bar */}
+              <div style={{position:'sticky', bottom:0, background:'oklch(0.16 0.012 260 / 0.95)', backdropFilter:'blur(12px)',
+                padding:'16px 0', borderTop:'1px solid var(--border)', display:'flex', justifyContent:'space-between', alignItems:'center'}}>
+                <div style={{fontSize:12, color:'var(--text-2)'}}>변경 사항이 자동으로 저장됩니다.</div>
+                <div style={{display:'flex', gap:8}}>
+                  <Btn variant="ghost">초기화</Btn>
+                  <Btn variant="primary">저장</Btn>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const SettingHead = ({n, title, desc}) => (
+      <div style={{display:'flex', gap:16, alignItems:'flex-start'}}>
+        <div className="mono" style={{fontSize:11, color:'var(--text-3)', marginTop:4}}>{n}</div>
+        <div style={{minWidth:0, flex:1}}>
+          <div style={{fontSize:18, fontWeight:600, letterSpacing:'-0.01em'}}>{title}</div>
+          <div style={{fontSize:13, color:'var(--text-2)', marginTop:4, textWrap:'pretty'}}>{desc}</div>
+        </div>
+      </div>
+    );
+
+    const Toggle = ({on, onChange, label}) => (
+      <label style={{display:'flex', alignItems:'center', gap:12, cursor:'pointer'}}>
+        <div onClick={()=>onChange(!on)} style={{
+          width:36, height:20, borderRadius:99, padding:2, cursor:'pointer',
+          background: on ? 'var(--accent)' : 'var(--border-strong)',
+          transition:'background 0.2s', flexShrink:0
+        }}>
+          <div style={{
+            width:16, height:16, borderRadius:99, background:'white',
+            transform: on ? 'translateX(16px)' : 'translateX(0)',
+            transition:'transform 0.2s'
+          }}/>
+        </div>
+        <span style={{fontSize:13}}>{label}</span>
+      </label>
+    );
+
+    const lbl = {fontSize:11, color:'var(--text-3)', textTransform:'uppercase', letterSpacing:'0.12em', fontFamily:'JetBrains Mono, monospace'};
+
+    // ---------- Tweaks Panel ----------
+    const TweakPanel = ({ tweaks, set, open, onClose }) => {
+      if (!open) return null;
+      return (
+        <div className="tw-panel">
+          <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:8}}>
+            <div style={{fontWeight:600, fontSize:13}}>Tweaks</div>
+            <button onClick={onClose} style={{background:'transparent',border:0,color:'var(--text-3)',cursor:'pointer',fontSize:16}}>×</button>
+          </div>
+          <div className="tw-row">
+            <span className="tw-label">Page</span>
+            <div className="tw-seg">
+              {NAV.map(n => <button key={n.id} className={tweaks.page===n.id?'on':''} onClick={()=>set('page',n.id)}>{n.id.slice(0,4)}</button>)}
+            </div>
+          </div>
+          <div className="tw-row">
+            <span className="tw-label">Monitor</span>
+            <div className="tw-seg">
+              <button className={tweaks.monitorState==='armed'?'on':''} onClick={()=>set('monitorState','armed')}>armed</button>
+              <button className={tweaks.monitorState==='paused'?'on':''} onClick={()=>set('monitorState','paused')}>paused</button>
+            </div>
+          </div>
+          <div className="tw-row">
+            <span className="tw-label">Hero size</span>
+            <div className="tw-seg">
+              {['md','lg','xl'].map(s=>(
+                <button key={s} className={tweaks.heroSize===s?'on':''} onClick={()=>set('heroSize',s)}>{s}</button>
+              ))}
+            </div>
+          </div>
+          <div className="tw-row">
+            <span className="tw-label">Activity strip</span>
+            <div className="tw-seg">
+              <button className={tweaks.showHeartbeat?'on':''} onClick={()=>set('showHeartbeat',true)}>on</button>
+              <button className={!tweaks.showHeartbeat?'on':''} onClick={()=>set('showHeartbeat',false)}>off</button>
+            </div>
+          </div>
+          <div className="tw-row">
+            <span className="tw-label">Accent</span>
+            <div className="tw-seg">
+              {['amber','red','green','blue'].map(c=>(
+                <button key={c} className={tweaks.accent===c?'on':''} onClick={()=>{
+                  set('accent',c);
+                  const map = {amber:'oklch(0.74 0.18 50)', red:'oklch(0.66 0.22 25)', green:'oklch(0.78 0.16 165)', blue:'oklch(0.7 0.16 240)'};
+                  document.documentElement.style.setProperty('--accent', map[c]);
+                }}>{c}</button>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // ---------- App ----------
+    function App() {
+      const { t, set, open, setOpen } = useTweaks();
+      const [page, setPage] = useState(t.page || 'dashboard');
+      // sync tweaks page → app page
+      useEffect(() => { if (t.page && t.page !== page) setPage(t.page); }, [t.page]);
+      const handleSetPage = (p) => { setPage(p); set('page', p); };
+
+      useEffect(() => {
+        const map = {amber:'oklch(0.74 0.18 50)', red:'oklch(0.66 0.22 25)', green:'oklch(0.78 0.16 165)', blue:'oklch(0.7 0.16 240)'};
+        if (map[t.accent]) document.documentElement.style.setProperty('--accent', map[t.accent]);
+      }, [t.accent]);
+
+      return (
+        <>
+          <Header page={page} setPage={handleSetPage} />
+          <main style={{maxWidth:1240, margin:'0 auto', padding:'28px'}}>
+            {page==='dashboard' && <DashboardPage tweaks={t}/>}
+            {page==='create' && <CreatePage/>}
+            {page==='history' && <HistoryPage/>}
+            {page==='settings' && <SettingsPage/>}
+            <footer style={{padding:'40px 4px 24px', color:'var(--text-3)', fontSize:11, display:'flex', justifyContent:'space-between'}} className="mono">
+              <span>cgv-monitor v2 · localhost</span>
+              <span>updated just now</span>
+            </footer>
+          </main>
+          <TweakPanel tweaks={t} set={set} open={open} onClose={() => {
+            setOpen(false);
+            window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+          }} />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

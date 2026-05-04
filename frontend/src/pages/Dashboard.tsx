@@ -51,30 +51,61 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   // "다음 확인까지" 카운트다운 (poll_interval_sec 기반, 마지막 성공 from now)
   const [now, setNow] = useState(Date.now());
+  // Cached monitor ID to enable parallel fetching
+  const cachedIdRef = useRef<number | null>(null);
 
   const refresh = async () => {
     try {
       setErr(null);
-      const ms = await api.listMonitors();
-      if (ms.length > 0) {
-        const id = ms[0].id;
-        const [detailed, rs, ls, alertList] = await Promise.all([
+
+      // If we have a cached ID, fetch everything in parallel
+      if (cachedIdRef.current !== null) {
+        const id = cachedIdRef.current;
+        const [ms, detailed, rs, ls, alertList] = await Promise.all([
+          api.listMonitors(),
           api.getMonitor(id),
           api.monitorRuns(id, 30),
           api.latestShows(id),
           api.monitorAlerts(id, 10),
         ]);
-        setActive(detailed);
-        setRuns(rs);
-        setShows(ls.shows);
-        setShowsTs(ls.ts);
-        setAlerts(alertList);
+
+        // Verify the monitor still exists
+        if (ms.length > 0 && ms[0].id === id) {
+          setActive(detailed);
+          setRuns(rs);
+          setShows(ls.shows);
+          setShowsTs(ls.ts);
+          setAlerts(alertList);
+        } else {
+          // Monitor was deleted or changed, reset cache and retry
+          cachedIdRef.current = null;
+          await refresh();
+          return;
+        }
       } else {
-        setActive(null);
-        setRuns([]);
-        setShows([]);
-        setShowsTs(null);
-        setAlerts([]);
+        // No cached ID, fetch monitors first
+        const ms = await api.listMonitors();
+        if (ms.length > 0) {
+          const id = ms[0].id;
+          cachedIdRef.current = id;
+          const [detailed, rs, ls, alertList] = await Promise.all([
+            api.getMonitor(id),
+            api.monitorRuns(id, 30),
+            api.latestShows(id),
+            api.monitorAlerts(id, 10),
+          ]);
+          setActive(detailed);
+          setRuns(rs);
+          setShows(ls.shows);
+          setShowsTs(ls.ts);
+          setAlerts(alertList);
+        } else {
+          setActive(null);
+          setRuns([]);
+          setShows([]);
+          setShowsTs(null);
+          setAlerts([]);
+        }
       }
     } catch (e: any) {
       setErr(String(e.message || e));

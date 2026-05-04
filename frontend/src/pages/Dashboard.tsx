@@ -28,6 +28,7 @@ import {
 import { Kicker, StatCell, fmt } from "@/components/v3";
 import { cn } from "@/lib/utils";
 import { api, Alert as AlertRow, HealthInfo, Monitor, MonitorRun } from "../api";
+import { useHealth } from "../contexts/HealthContext";
 
 type Show = {
   date: string;
@@ -39,12 +40,12 @@ type Show = {
 };
 
 export default function Dashboard() {
+  const { health } = useHealth();
   const [active, setActive] = useState<Monitor | null>(null);
   const [runs, setRuns] = useState<MonitorRun[]>([]);
   const [shows, setShows] = useState<Show[]>([]);
   const [showsTs, setShowsTs] = useState<string | null>(null);
   const [alerts, setAlerts] = useState<AlertRow[]>([]);
-  const [health, setHealth] = useState<HealthInfo | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -54,8 +55,7 @@ export default function Dashboard() {
   const refresh = async () => {
     try {
       setErr(null);
-      const [ms, h] = await Promise.all([api.listMonitors(), api.health()]);
-      setHealth(h);
+      const ms = await api.listMonitors();
       if (ms.length > 0) {
         const id = ms[0].id;
         const [detailed, rs, ls, alertList] = await Promise.all([

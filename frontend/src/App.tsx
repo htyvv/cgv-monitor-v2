@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
@@ -6,7 +5,7 @@ import AlarmCreate from "./pages/AlarmCreate";
 import AlertHistory from "./pages/AlertHistory";
 import Dashboard from "./pages/Dashboard";
 import Settings from "./pages/Settings";
-import { api, HealthInfo } from "./api";
+import { useHealth } from "./contexts/HealthContext";
 
 const navItems = [
   { to: "/dashboard", label: "대시보드" },
@@ -16,24 +15,7 @@ const navItems = [
 ];
 
 export default function App() {
-  // 헤더 우상단 backend 연결 표시 — 5초마다 갱신
-  const [health, setHealth] = useState<HealthInfo | null>(null);
-  const [healthErr, setHealthErr] = useState(false);
-  useEffect(() => {
-    const tick = async () => {
-      try {
-        const h = await api.health();
-        setHealth(h);
-        setHealthErr(false);
-      } catch {
-        setHealthErr(true);
-      }
-    };
-    tick();
-    const id = setInterval(tick, 5000);
-    return () => clearInterval(id);
-  }, []);
-
+  const { health, healthErr } = useHealth();
   const ok = !healthErr && !!health?.scheduler_running;
 
   return (

@@ -57,6 +57,3 @@ logs/
 # --- Misc ---
 *.bak
 *.tmp
-
-# Auto Claude generated files
-logs/security/
